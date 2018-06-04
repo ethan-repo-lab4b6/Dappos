@@ -1,18 +1,14 @@
-let testItems = {
-  'ice-coffee': {name: 'Ice Coffee', id: 'ice-coffee', prices: {jpy: 400, usd: 4}},
-  'hot-coffee': {name: 'Hot Coffee', id: 'hot-coffee', prices: {jpy: 400, usd: 4}},
-  'latte': {name: 'Latte', id: 'latte', prices: {jpy: 500, usd: 5}}
-}
+import menulist from './menulist'
 
 let initialState = function () {
   return {
     user: null,
-    menuList: testItems,
   }
 }
 
 export default {
   namespaced: true,
+  modules: { menulist },
   state: initialState(),
   mutations:
   {
@@ -42,10 +38,8 @@ export default {
   },
   getters:
   {
-    getIt: (state, getters, rootState, rootGetters) =>
-    (id) => {
-      getters.someOtherGetter // -> 'foo/someOtherGetter'
-      rootGetters.someOtherGetter // -> 'someOtherGetter'
-    }
+    isLoggedIn: (state, getters, rootState, rootGetters) => {
+      return true
+    },
   }
 }
