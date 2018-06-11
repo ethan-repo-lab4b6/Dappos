@@ -1,23 +1,16 @@
-import Web3 from 'web3'
+import Vue from 'vue'
+import { defaultMutations } from 'vuex-easy-access'
+import web3 from '../../config/web3'
 
 function initialState () {
-  let myWeb3 = new Web3()
-  if (typeof web3 !== 'undefined') {
-    myWeb3 = new Web3(web3.currentProvider)
-  } else {
-    // MetaMask is not enabled
-    // Should show an alert
-    myWeb3 = new Web3("ws://localhost:7545")
-  }
-
   return {
-    web3: myWeb3,
     address: null,
     isMainnet: null
   }
 }
 
 async function isMainNetwork(web3) {
+  if (!web3) return
   const networkID = await web3.eth.net.getId()
   return networkID === 1
 }
@@ -35,22 +28,19 @@ export default {
       Object.keys(payload).forEach(key => {
         Vue.set(state, key, payload[key])
       })
-    }
+    },
+    ...defaultMutations(initialState())
   },
   actions:
   {
     async getAddress ({state, getters, rootState, rootGetters, commit, dispatch},
     {id} = {}) {
-      const accounts = await state.web3.eth.getAccounts()
+      const accounts = await web3.eth.getAccounts()
       state.address = accounts[0]
-      state.isMainnet = await isMainNetwork(state.web3)
+      state.isMainnet = await isMainNetwork(web3)
     }
   },
   getters:
   {
-    // convert: (state, getters, rootState, rootGetters) =>
-    // ({amount, from, to}) => {
-    //   return amount
-    // }
   }
 }
