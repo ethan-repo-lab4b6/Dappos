@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import storeAccess from './mixins/storeAccess'
+import storeAccess from '@mixins/storeAccess'
 import HistoryReceitRow from './HistoryReceitRow'
 export default {
   components: { HistoryReceitRow },
